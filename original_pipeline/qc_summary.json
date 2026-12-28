@@ -1,0 +1,15 @@
+{
+  "static_cpgs": 431531,
+  "retained_samples": 370,
+  "excluded_samples": 28,
+  "sample_missing_min": 0.05368096382415168,
+  "sample_missing_max": 0.1842022936938482,
+  "class_counts": {
+    "UCEC_CN_HIGH": 140,
+    "UCEC_MSI": 102,
+    "UCEC_CN_LOW": 93,
+    "UCEC_POLE": 35
+  },
+  "static_mask": "M_general OR common SNP at 1% mask; autosomal cg probes only; annotation required",
+  "sample_missing_limit": 0.1
+}
