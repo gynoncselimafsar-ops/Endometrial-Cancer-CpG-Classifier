@@ -45,4 +45,4 @@ The repository does not redistribute patient-level data, clinical records, raw m
 
 ## Citation and license
 
-See [CITATION.cff](CITATION.cff) for the authors and proposed first software release version 1.0.0. A permanent archive DOI will be added after the first release is archived; there is no DOI claimed here yet. The MIT license applies to author-owned software and frozen model materials included in this repository, not to third-party data, annotations, libraries, or other material governed by separate terms.
+See [CITATION.cff](CITATION.cff) for the authors and proposed first software release version 1.0.0. The published [v1.0.0 release](https://github.com/gynoncselimafsar-ops/Endometrial-Cancer-CpG-Classifier/releases/tag/v1.0.0) is archived in Zenodo: [10.5281/zenodo.25729756](https://doi.org/10.5281/zenodo.25729756). Cite this version-specific DOI for reproducibility. The MIT license applies to author-owned software and frozen model materials included in this repository, not to third-party data, annotations, libraries, or other material governed by separate terms.
