@@ -1,0 +1,15 @@
+{
+  "cohort": "CPTAC discovery, cBioPortal ucec_cptac_2020 GENOMICS_SUBTYPE",
+  "mapping": {
+    "CNV_high": "UCEC_CN_HIGH",
+    "CNV_low": "UCEC_CN_LOW",
+    "MSI-H": "UCEC_MSI",
+    "POLE": "UCEC_POLE"
+  },
+  "qc": "published methylation quality PASS; <=10% missing among static TCGA probes represented on EPIC (structural assay absence excluded from QC denominator); <=10% missing in frozen panel",
+  "duplicate_rule": "least missing; file ID tie-break; no outcome use",
+  "preprocessing": "TCGA fitted imputation and scaling only; no external parameter updates",
+  "confidence_intervals": "1000 stratified external patient bootstraps, conditional on frozen model",
+  "QC_revision": "Before any external predictions, structural assay absence was separated from technical missingness; frozen model unchanged",
+  "TCGA_model_mtime_utc": "2026-10-02T13:00:51Z"
+}
