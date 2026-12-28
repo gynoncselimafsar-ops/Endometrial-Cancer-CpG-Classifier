@@ -1,0 +1,33 @@
+{
+  "model_sha256": "1a4e5d3ceb141cc89254e969c0dedb709999e297d9fc10fa61cffa2a81c534f2",
+  "class_order": [
+    "UCEC_CN_HIGH",
+    "UCEC_CN_LOW",
+    "UCEC_MSI",
+    "UCEC_POLE"
+  ],
+  "intercepts": [
+    0.7664067822991809,
+    0.4447506193378854,
+    0.5482782365812578,
+    -1.759435638218322
+  ],
+  "configuration": [
+    "class_balanced",
+    1000,
+    "logistic",
+    0.1
+  ],
+  "seed": 20261002,
+  "original_scikit_learn_version": "1.8.0",
+  "solver": "lbfgs",
+  "class_weight": "balanced",
+  "max_iter": 1500,
+  "n_iter": [
+    73
+  ],
+  "input_dtype": "float32",
+  "coefficient_dtype": "float64",
+  "probability": "multinomial softmax of standardized linear logits",
+  "status": "research only; archived model parameters decoded, patient-level rescoring not yet performed"
+}
