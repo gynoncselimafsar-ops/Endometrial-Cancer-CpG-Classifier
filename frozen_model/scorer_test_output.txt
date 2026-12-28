@@ -1,0 +1,6 @@
+Exact array round-trip: all coefficients, intercepts, means and scales match archived model
+Synthetic EPIC-like sample: 0.07 missing; probability sum 1.0
+Output class UCEC_POLE ; synthetic only
+QC boundary test: 10.0% accepted, 10.1% rejected
+Pilot external validation flags: [('Endometrial_CpG_Pilot/results/protocol.json', False), ('Endometrial_CpG_Pilot/results/pruned_20261002/protocol.json', False), ('Endometrial_CpG_Pilot/results/pruned_20261003/protocol.json', False), ('Endometrial_CpG_Pilot/results/pruned_20261004/protocol.json', False)]
+PASS: synthetic tests only; no patient-level raw-beta rescoring
