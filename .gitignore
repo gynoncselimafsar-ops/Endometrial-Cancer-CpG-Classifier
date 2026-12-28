@@ -221,3 +221,27 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Study-specific input, patient-level data and local computation outputs
+**/tcga_data/
+**/beta_cache/
+**/cptac_cache/
+**/row_cache/
+**/benchmark_results/
+**/pilot_results/
+**/data/
+**/raw_data/
+*.zip
+*.npy
+*.npz
+*.joblib
+*.log
+**/model_patients.csv
+**/sample_qc.csv
+**/cptac_eligible.csv
+**/download_integrity.csv
+**/outer_folds.csv
+**/out_of_fold_predictions.csv
+**/external_predictions.csv
+**/external_sample_qc.csv
+**/fold_*.csv
