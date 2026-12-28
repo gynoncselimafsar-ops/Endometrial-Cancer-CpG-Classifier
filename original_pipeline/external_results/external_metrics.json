@@ -1,0 +1,32 @@
+{
+  "macro_f1": 0.821012443438914,
+  "balanced_accuracy": 0.8041125541125541,
+  "macro_auc_ovr": 0.9427837360034776,
+  "n": 86,
+  "class_counts": {
+    "UCEC_CN_LOW": 42,
+    "UCEC_MSI": 22,
+    "UCEC_CN_HIGH": 15,
+    "UCEC_POLE": 7
+  },
+  "matched_patients": 95,
+  "published_quality_pass": 91,
+  "excluded_patients": 9,
+  "frozen_model_sha256": "1a4e5d3ceb141cc89254e969c0dedb709999e297d9fc10fa61cffa2a81c534f2",
+  "frozen_model_configuration": [
+    "class_balanced",
+    1000,
+    "logistic",
+    0.1
+  ],
+  "external_retraining": false,
+  "external_batch_adjustment": false,
+  "macro_f1_ci": [
+    0.7113801732398427,
+    0.9071643126813839
+  ],
+  "balanced_accuracy_ci": [
+    0.6957332251082251,
+    0.9035714285714286
+  ]
+}
