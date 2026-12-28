@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "If you use this software or frozen model materials, please cite this repository and, when available, the associated article and archived DOI."
+title: "Endometrial cancer CpG classifier: external validation and cross-platform transfer"
+type: software
+authors:
+  - family-names: "Yiğit"
+    given-names: "Abdurrahman"
+    affiliation: "Department of Medical Oncology, Mersin State Hospital, Health Sciences University, Türkiye"
+  - family-names: "Afşar"
+    given-names: "Selim"
+    affiliation: "Department of Obstetrics & Gynecology, Faculty of Medicine, Balıkesir University, Türkiye"
+version: 1.0.0
+license: MIT
+repository-code: "https://github.com/gynoncselimafsar-ops/Endometrial-Cancer-CpG-Classifier"
+keywords:
+  - endometrial cancer
+  - DNA methylation
+  - machine learning
+  - external validation
+  - molecular classification

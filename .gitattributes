@@ -1,0 +1,5 @@
+# Preserve exact byte sequences used in SHA-256 validation.
+frozen_model/frozen_model_parameters.csv -text
+frozen_model/model_metadata.json -text
+frozen_model/score_frozen.py -text
+revision/benchmark.py -text

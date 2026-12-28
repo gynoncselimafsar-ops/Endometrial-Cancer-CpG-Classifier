@@ -1,29 +1,48 @@
 # Endometrial cancer CpG classifier
 
-Research code and model parameters for DNA methylation-based molecular classification of endometrial cancer. This is a private, draft reproducibility repository under revision. It is not a clinical diagnostic tool.
+Research software and frozen model materials for four-category genomic classification of endometrial carcinoma using DNA methylation. This repository accompanies a manuscript under peer review. The code and estimates are for research; the classifier has not been established as a clinical diagnostic or treatment-selection test.
 
-## Repository contents
+## Contents
 
-- `frozen_model/`: original frozen multinomial logistic regression coefficients, intercepts, imputation/scaling parameters, ordered 1,000-CpG panel, model metadata and a portable NumPy scoring implementation.
-- `original_pipeline/`: historical pilot, TCGA development and CPTAC external validation source scripts, selected aggregate quality-control and performance metadata.
-- `revision/`: prespecified extended TCGA nested comparison of XGBoost, LightGBM and CatBoost with the original three comparator algorithms. Training is still in progress; no new results are claimed here.
+| Directory | Contents |
+| --- | --- |
+| `frozen_model/` | Original ordered 1,000-CpG panel, imputation and standardization parameters, multinomial logistic regression coefficients/intercepts, metadata and portable NumPy scorer. |
+| `original_pipeline/` | Historical pilot, TCGA model-development and CPTAC external-scoring scripts, selected non-patient-level methods and metrics. |
+| `revision/` | Verified TCGA recovery and extended nested benchmark code; CPTAC numerical reproducibility audit; package versions and instructions. |
+| `revision/results/` | Aggregate 6-algorithm benchmark, repeat-specific results, inner-fold scores, original-model re-scoring metrics, class metrics and confusion matrix. |
 
-## Frozen model and scoring
+## Main reproducibility results
 
-The original fitted model used scikit-learn 1.8.0. The four output classes are UCEC_CN_HIGH, UCEC_CN_LOW, UCEC_MSI and UCEC_POLE in that order. The archived fitted artifact SHA-256 is 1a4e5d3ceb141cc89254e969c0dedb709999e297d9fc10fa61cffa2a81c534f2, matching the digest recorded in the archived CPTAC evaluation. The portable scorer reconstructs the archived parameterization without retraining.
+The frozen 1,000-CpG logistic model was fitted on 370 TCGA cases. Its original archived fitted artifact has SHA-256:
 
-Install NumPy (the historical environment used NumPy 2.3.5). For an authorized CSV of beta values with a unique sample_id column and CpG columns, run:
+`1a4e5d3ceb141cc89254e969c0dedb709999e297d9fc10fa61cffa2a81c534f2`
 
-    python frozen_model/score_frozen.py input_beta.csv output_scores.csv
+This matches the digest stored with the historical CPTAC evaluation. The external evaluation comprises 86 eligible of 95 matched CPTAC patients. The fixed model correctly classified 73/86 eligible cases: balanced accuracy 0.8041 (95% bootstrap CI 0.6957–0.9036), macro F1 0.8210 (0.7114–0.9072), and macro one-vs-rest AUC 0.9428. The revision audit verified 96 original methylation files, all 95 eligibility decisions, and all 86 class assignments. Reconstructing the original batch scoring with frozen parameters reproduced probabilities within a maximum absolute difference of approximately 5.0e-16. The independent portable NumPy single-sample scorer matched all predicted classes but differed in floating-point probabilities by up to 4.29e-8. No refitting, external scaling updates, or new independent cohort validation was performed in this audit.
 
-The scorer enforces the frozen-panel missingness threshold (at most 10%). Published sample-quality requirements and assay-represented static-probe missingness must be assessed separately before scoring. The scorer has passed synthetic tests and parameter round-trip verification; independent patient-level rescoring from original CPTAC beta values has not yet been performed with this implementation.
+The extended TCGA-only comparison is complete: three repetitions, five archived outer folds and three inner folds. XGBoost, LightGBM and CatBoost were trained on the reconstructed TCGA inputs using the same outer splits as the archived logistic regression, RBF-SVM and random forest comparisons. Mean balanced accuracy was 0.7708, 0.7486, 0.7217, 0.7454, 0.7494 and 0.7618 for logistic regression, RBF-SVM, random forest, XGBoost, LightGBM and CatBoost, respectively. These are descriptive algorithm-restricted nested comparisons, distinct from the jointly selected original development procedure (mean balanced accuracy 0.761). The extended results did not change the frozen externally evaluated model.
 
-## Historical validation
+See [the aggregate results and methods](revision/README.md).
 
-The archived CPTAC validation involved 86 eligible cases. The original frozen model achieved balanced accuracy 0.8041, macro F1 0.8210 and macro one-vs-rest AUC 0.9428. These are archived aggregate results, not a newly performed validation. Original external performance and the frozen coefficients have not been changed by the revision benchmark.
+## Portable frozen scoring
 
-## Reproducing training and validation
+Install NumPy (verified environment: version 2.3.5). For an authorized CSV of beta values with a unique `sample_id` column and CpG columns:
 
-The archived original pipeline expects its study-specific metadata, authorized beta measurements, static probe lists and original prerequisite files. The revision runner checks the identity of the original study archives, verifies each TCGA source file against historical length and MD5, and uses the archived outer-fold assignments. See revision/README.md for the exact runner requirements and limitations.
+```sh
+python frozen_model/score_frozen.py input_beta.csv output_scores.csv
+```
 
-This private draft does not contain individual patient-level datasets, raw methylation matrices, prediction records, reviewer correspondence or internal audit reports. Original study-specific inputs are not redistributed here; therefore the full historical pipeline cannot be executed from this repository alone. No public license or release is established until author review and data-sharing checks are complete.
+The output class order is UCEC_CN_HIGH, UCEC_CN_LOW, UCEC_MSI and UCEC_POLE. The portable scorer applies frozen imputation, standardization and coefficients without fitting. It rejects >10% total panel missingness; the published sample-quality and assay-represented static-probe missingness criteria must be checked independently before using it. The model predicts genomic categories, not automatically equivalent clinical surrogate categories.
+
+## Data sources and reproducibility boundaries
+
+- NCI GDC: https://portal.gdc.cancer.gov/ (TCGA-UCEC and CPTAC endometrial processed DNA methylation beta values).
+- TCGA molecular labels: https://www.cbioportal.org/study/summary?id=ucec_tcga_pan_can_atlas_2018 (SUBTYPE).
+- CPTAC molecular labels: https://www.cbioportal.org/study/summary?id=ucec_cptac_2020 (GENOMICS_SUBTYPE).
+- Infinium annotation: https://zwdzwd.github.io/InfiniumAnnotation.
+- Candidate additional cohort (metadata eligibility check only; no classification metrics): https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE136791.
+
+The repository does not redistribute patient-level data, clinical records, raw matrices, patient-level predictions, original study-specific archives or individual fold assignments. Full historical model-development and external-verification scripts therefore require the verified original archives and authorized source inputs, which may be requested from the corresponding author for reproducibility review. Their provision is subject to source-repository access and data-sharing conditions. The aggregate results and portable frozen scorer can be inspected separately. Patient-level outputs generated by the recovery or audit scripts must remain local.
+
+## Citation and license
+
+See [CITATION.cff](CITATION.cff) for the authors and proposed first software release version 1.0.0. A permanent archive DOI will be added after the first release is archived; there is no DOI claimed here yet. The MIT license applies to author-owned software and frozen model materials included in this repository, not to third-party data, annotations, libraries, or other material governed by separate terms.

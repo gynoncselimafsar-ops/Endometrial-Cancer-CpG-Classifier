@@ -245,3 +245,7 @@ __marimo__/
 **/external_predictions.csv
 **/external_sample_qc.csv
 **/fold_*.csv
+**/cptac_verification/
+**/verified_panel_cache/
+**/*_local.csv
+**/metadata_test/
