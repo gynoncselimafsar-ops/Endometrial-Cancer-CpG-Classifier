@@ -9,7 +9,7 @@ authors:
   - family-names: "Afşar"
     given-names: "Selim"
     affiliation: "Department of Obstetrics & Gynecology, Faculty of Medicine, Balıkesir University, Türkiye"
-version: 1.0.0
+version: 1.0.1
 license: MIT
 repository-code: "https://github.com/gynoncselimafsar-ops/Endometrial-Cancer-CpG-Classifier"
 keywords:
