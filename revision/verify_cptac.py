@@ -24,7 +24,7 @@ MODEL_SHA = '1a4e5d3ceb141cc89254e969c0dedb709999e297d9fc10fa61cffa2a81c534f2'
 PACKAGE = HERE.parent / 'frozen_model'
 PARAM_HASHES = {
     'frozen_model_parameters.csv':'2733bc1d1257bf4c11ecd0e08ce40ee2477996ff7b6098f239ba92014b9c8e96',
-    'model_metadata.json':'4cc1562baafc0330f9d579e59a286c0550708ce72d48bfb274e762fec2bb1f49',
+    'model_metadata.json':'dbed2459a9201412ca7a1a19c1bb21aa50f7e8f73467852574e9cb66389f51d4',
     'score_frozen.py':'f3842df1efd4295569f59cd13e2c85e9c13191c7ae1be56af825fff44a7037c3',
 }
 
