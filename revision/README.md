@@ -25,7 +25,7 @@ The recovery script enforces the archived archive hashes, 370-case eligibility, 
 
 ## CPTAC numerical reproducibility audit
 
-Requires the verified advanced archive and access to GDC source files. The audit script included here differs from the executed audit solely in its relative path to the public frozen-model parameter directory; it performs no fitting.
+Requires the verified advanced archive and access to GDC source files. The audit script included here uses a relative path to the public frozen-model parameter directory and pins the corrected metadata checksum; it performs no fitting.
 
 ```sh
 python revision/verify_cptac.py --archive PATH_TO_ADVANCED_ZIP --out revision/cptac_verification
@@ -34,6 +34,29 @@ python revision/verify_cptac.py --archive PATH_TO_ADVANCED_ZIP --out revision/cp
 The script verifies the frozen artifact digest and exact source measurements, reconstructs the eligibility rules and portable scoring, checks class assignments, reconstructs original batch probabilities from frozen coefficients, and regenerates aggregate metrics and original bootstrap intervals. Local patient-level CSVs and download caches are not release artifacts. Use the published static-probe quality criteria in addition to the frozen-panel threshold.
 
 To reproduce the revised AUC confidence intervals from the locally generated scores, run `python revision/calculate_auc_intervals.py revision/cptac_verification/reproduced_predictions_local.csv revision/cptac_verification/reproduced_auc_intervals.json`. The result includes 1,000 patient-level class-stratified bootstrap resamples, using the fixed model.
+
+### Required author-held inputs and access
+
+The audit requires the original, unmodified `Endometrial_CpG_Advanced_External_Validation.zip` (SHA-256: `75458d8c78d841afd44765711d34aefb525e805b4dace22b3920274abff39379`). Within its `Endometrial_CpG_Advanced/` directory, the following files are used:
+
+| Relative path | Purpose |
+| --- | --- |
+| `advanced_results/20261002/frozen_tcga_model.joblib` | Original fitted TCGA classifier and frozen preprocessing. |
+| `probe_ids.npy` | Ordered static CpG identifiers. |
+| `external_probe_presence.npy` | Platform-represented static-probe mask. |
+| `cptac_eligible.csv` | Matched CPTAC sample/file/patient mapping and molecular labels. |
+| `model_patients.csv` | TCGA patient identifiers for overlap verification. |
+| `external_results/external_download_integrity.csv` | Original GDC methylation file IDs, checksums, sizes and probe/missingness summaries. |
+| `external_results/external_sample_qc.csv` | Historical patient-level eligibility decisions. |
+| `external_results/external_predictions.csv` | Historical eligible-case class assignments and predicted probabilities. |
+| `external_results/external_metrics.json` | Historical aggregate metrics for comparison. |
+| `cptac_cbio_samples.json` | Source sample-quality annotations. |
+
+The 96 processed CPTAC methylation beta-value files are retrieved separately from the NCI GDC using the archived file manifest and verified against the recorded checksums. The separate TCGA pilot archive is not required for this CPTAC audit. The audit matches all 95 eligibility decisions and all 86 historical class assignments (73 of 86 correctly classified against the reference labels); these are reproduction results, not a new independent validation.
+
+To request the author-held materials for reproducibility review, email the corresponding author, Selim Afşar, at **selim.afsar@balikesir.edu.tr**, with manuscript identifier **cancers-4804053**, the intended research/reproducibility purpose, and the required files. Provision of the archive or its constituent files is subject to applicable source-repository access and data-sharing conditions. If redistribution is restricted, coordinate authorized access with the corresponding author. Patient-level files are not included in the public GitHub or Zenodo archive.
+
+For a metadata-only integrity check (no GDC downloads), add `--metadata-only` to the audit command. The metadata correction in version 1.0.1 also updates the expected metadata checksum in the verification script; the fitted model and frozen scoring parameters are unchanged.
 
 ## Included aggregate outputs
 
