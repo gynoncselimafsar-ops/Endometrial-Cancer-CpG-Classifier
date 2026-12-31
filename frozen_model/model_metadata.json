@@ -29,5 +29,21 @@
   "input_dtype": "float32",
   "coefficient_dtype": "float64",
   "probability": "multinomial softmax of standardized linear logits",
-  "status": "research only; archived model parameters decoded, patient-level rescoring not yet performed"
+  "status": "Research only; CPTAC numerical reproducibility audit completed: all 86 eligible historical class assignments and all 95 eligibility decisions reproduced; no retraining or external parameter updates.",
+  "cptac_reproducibility_audit": {
+    "verified_source_files": 96,
+    "matched_cases": 95,
+    "eligible_cases": 86,
+    "eligibility_decisions_reproduced": 95,
+    "historical_class_assignments_reproduced": 86,
+    "correct_classifications": 73,
+    "all_qc_and_predictions_matched": true,
+    "retraining": false,
+    "external_parameter_updates": false,
+    "independent_new_validation": false,
+    "original_batch_max_absolute_probability_difference": 4.996003610813204e-16,
+    "portable_single_sample_max_absolute_probability_difference": 4.288287414055958e-8,
+    "aggregate_results": "revision/results/reproduced_metrics.json",
+    "audit_instructions": "revision/README.md"
+  }
 }
